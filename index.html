@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WOLFLIX Masterclass: The Force Awakens</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jedi: {
+                            bg: '#001a2c',
+                            panel: 'rgba(0, 30, 50, 0.7)',
+                            cyan: '#00e5ff',
+                            blue: '#0055ff',
+                            text: '#e0f7fa'
+                        },
+                        sith: {
+                            bg: '#1a0000',
+                            panel: 'rgba(40, 0, 0, 0.85)',
+                            red: '#ff0000',
+                            orange: '#ff5500',
+                            text: '#ffebee'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['Orbitron', 'sans-serif'],
+                        sub: ['Rajdhani', 'sans-serif'],
+                        base: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ==================================================================
+           WOLFLIX ENGINE 5.0 - JEDI ARCHIVES vs DARK SIDE
+           ================================================================== */
+        
+        :root {
+            /* JEDI ARCHIVES (Light Mode) */
+            --bg-top: #000c14;
+            --bg-bot: #001a2c;
+            --panel-bg: rgba(0, 30, 50, 0.7);
+            --text-main: #e0f7fa;
+            --text-muted: #80deea;
+            --accent: #00e5ff; /* Lightsaber Cyan */
+            --accent-glow: rgba(0, 229, 255, 0.4);
+            --secondary: #0055ff; /* Deep Blue */
+            --border-color: #00838f;
+            --btn-text: #000c14;
+        }
+
+        body.theme-darkside {
+            /* SITH ARCHIVES (Dark Mode) */
+            --bg-top: #0a0000;
+            --bg-bot: #1a0000;
+            --panel-bg: rgba(40, 0, 0, 0.85);
+            --text-main: #ffebee;
+            --text-muted: #ffcdd2;
+            --accent: #ff0000; /* Sith Red */
+            --accent-glow: rgba(255, 0, 0, 0.5);
+            --secondary: #ff5500; /* Sith Orange */
+            --border-color: #b71c1c;
+            --btn-text: #ffffff;
+        }
+
+        body {
+            background-image: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+            background-color: var(--bg-bot);
+            color: var(--text-main);
+            font-family: var(--font-base);
+            transition: all 1s ease-in-out;
+            overflow: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* --- Hologram Background Engine --- */
+        #hologram-container {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0; pointer-events: none; overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        body.theme-darkside #hologram-container {
+            background-image: 
+                linear-gradient(rgba(255, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03) 1px, transparent 1px);
+        }
+        .scanline {
+            width: 100%; height: 5px; background: rgba(0, 229, 255, 0.1);
+            position: absolute; animation: scan 6s linear infinite;
+        }
+        body.theme-darkside .scanline { background: rgba(255, 0, 0, 0.1); }
+        @keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
+
+        /* --- Scroll & Fullscreen Fixes --- */
+        .slide {
+            display: none; opacity: 0; width: 100%; min-height: 100%; flex-direction: column; padding: 1.5rem; position: relative; z-index: 10;
+        }
+        .slide.active { display: flex; animation: cinematicFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .slide.active::before, .slide.active::after { content: ''; margin: auto; }
+        
+        .page-content {
+            margin: 0 auto; width: 100%; max-width: 1000px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; flex-shrink: 0; padding: 2rem 0;
+        }
+
+        @keyframes cinematicFade {
+            from { opacity: 0; transform: scale(0.98); filter: blur(3px); }
+            to { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+
+        /* --- Panels & Glassmorphism --- */
+        .holocron-panel {
+            background-color: var(--panel-bg);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5), 0 5px 20px rgba(0, 0, 0, 0.6);
+            border-radius: 4px; transition: all 0.4s ease;
+            position: relative;
+        }
+        .holocron-panel::before {
+            content: ''; position: absolute; top: -1px; left: -1px; width: 20px; height: 20px;
+            border-top: 2px solid var(--accent); border-left: 2px solid var(--accent);
+        }
+        .holocron-panel::after {
+            content: ''; position: absolute; bottom: -1px; right: -1px; width: 20px; height: 20px;
+            border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent);
+        }
+        
+        .interactive-card { cursor: pointer; transition: all 0.3s; }
+        .interactive-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 0 25px var(--accent-glow); }
+        .reveal-content { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.5s ease; }
+        .interactive-card.open .reveal-content { max-height: 500px; opacity: 1; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border-color); }
+
+        /* --- Follow-up Box --- */
+        .follow-up-box {
+            background: linear-gradient(90deg, var(--accent-glow) 0%, transparent 100%);
+            border-left: 4px solid var(--accent);
+            padding: 0.75rem 1rem; border-radius: 0 0.5rem 0.5rem 0; margin-top: 1rem; text-align: left;
+        }
+        body.theme-darkside .follow-up-box {
+            background: linear-gradient(90deg, rgba(255,0,0,0.2) 0%, transparent 100%);
+        }
+
+        /* Typography */
+        h1, h2, h3, .font-head { font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+        .font-sub { font-family: 'Rajdhani', sans-serif; }
+
+        /* --- Buttons --- */
+        .holo-btn {
+            background-color: transparent; color: var(--accent);
+            font-family: 'Orbitron', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+            border-radius: 0px; transition: all 0.3s;
+            border: 1px solid var(--accent); box-shadow: inset 0 0 10px var(--accent-glow);
+            position: relative; overflow: hidden;
+        }
+        .holo-btn:hover { background-color: var(--accent); color: var(--btn-text); box-shadow: 0 0 25px var(--accent-glow); }
+        
+        /* --- Match Game Logic --- */
+        .match-btn {
+            width: 100%; padding: 1rem; text-align: left; border: 1px solid var(--border-color); 
+            border-radius: 4px; background: rgba(0,0,0,0.4); cursor: pointer; transition: all 0.2s;
+            font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; color: var(--text-main); font-weight: 600;
+        }
+        .match-btn:hover:not(.matched) { border-color: var(--accent); background: var(--accent-glow); }
+        .match-btn.selected { border-color: var(--accent); box-shadow: inset 0 0 15px var(--accent-glow); transform: scale(1.02); }
+        .match-btn.matched { border-color: #22c55e; background: rgba(34, 197, 94, 0.1); color: #4ade80; pointer-events: none; }
+        
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); border-color: #ef4444; }
+            50% { transform: translateX(5px); border-color: #ef4444; }
+            75% { transform: translateX(-5px); border-color: #ef4444; }
+        }
+        .error-shake { animation: shakeError 0.4s ease; }
+
+        /* --- THE SITH DISTURBANCE TRANSITION --- */
+        #sith-layer {
+            position: fixed; inset: 0; background: #000; z-index: 9999;
+            display: none; opacity: 1; pointer-events: none;
+        }
+        #static-noise {
+            position: absolute; inset: 0; opacity: 0.3; mix-blend-mode: overlay;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+        .sith-active { display: block !important; animation: disturbanceAnim 4s forwards; }
+        @keyframes disturbanceAnim {
+            0% { opacity: 0; }
+            10% { opacity: 1; filter: invert(1); } 
+            20% { filter: invert(0) sepia(1) hue-rotate(300deg) saturate(100); }
+            80% { opacity: 1; filter: none; background: rgba(255,0,0,0.5); }
+            100% { opacity: 0; } 
+        }
+
+        /* --- Clickable Script & Modal --- */
+        .clickable-word {
+            display: inline-block; cursor: pointer; font-weight: 800; color: var(--accent);
+            border-bottom: 2px solid var(--accent); transition: all 0.2s; padding: 0 4px;
+        }
+        .clickable-word:hover { background: var(--accent); color: var(--btn-text); }
+        
+        #dict-modal {
+            position: fixed; inset: 0; z-index: 10000; display: none;
+            align-items: center; justify-content: center; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
+        }
+
+        /* --- Praise System --- */
+        @keyframes toastUp {
+            0% { transform: translate(-50%, 20px) scale(0.8); opacity: 0; }
+            10% { transform: translate(-50%, 0) scale(1.1); opacity: 1; filter: drop-shadow(0 0 20px var(--accent-glow)); }
+            15% { transform: translate(-50%, 0) scale(1); opacity: 1; filter: drop-shadow(0 0 10px var(--accent-glow)); }
+            90% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -20px) scale(0.8); opacity: 0; }
+        }
+        .toast-anim { animation: toastUp 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); }
+    </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden selection:bg-[var(--accent)] selection:text-[var(--btn-text)]">
+
+    <!-- HOLOGRAM BACKGROUND -->
+    <div id="hologram-container">
+        <div class="scanline"></div>
+    </div>
+
+    <!-- THE SITH DISTURBANCE LAYER -->
+    <div id="sith-layer">
+        <div id="static-noise"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-red-600 font-head">
+            <span class="text-6xl mb-4 font-black">WARNING</span>
+            <span class="text-3xl mt-2 tracking-[0.2em] animate-pulse">DISTURBANCE IN THE FORCE</span>
+            <span class="text-xl mt-4 font-sub italic text-gray-400">"I sense something... a presence I've not felt since..."</span>
+        </div>
+    </div>
+
+    <!-- DICTIONARY MODAL -->
+    <div id="dict-modal">
+        <div class="holocron-panel rounded-none max-w-lg w-full m-4 p-8 relative z-10 text-white flex flex-col border-2 border-[var(--accent)] shadow-[0_0_50px_var(--accent-glow)] bg-black/90">
+            <button onclick="closeDict()" class="absolute top-4 right-4 text-[var(--accent)] hover:text-white font-black text-2xl z-20">✕</button>
+            <div class="relative z-10 text-center">
+                <h3 id="dict-word" class="font-head font-black text-3xl mb-2 text-[var(--accent)] uppercase tracking-wider drop-shadow-md">Word</h3>
+                <p id="dict-phonetic" class="text-[var(--text-muted)] font-sub text-lg italic mb-6">/wɜːrd/</p>
+                <div class="bg-[var(--panel-bg)] p-6 border border-[var(--border-color)] text-left mb-4">
+                    <p id="dict-def" class="text-lg font-sub font-medium leading-relaxed">Definition goes here.</p>
+                </div>
+                <!-- Follow Up Box inside Modal -->
+                <div id="dict-followup-container" class="follow-up-box !mt-0 hidden">
+                    <p class="font-bold text-[var(--accent)] font-head text-[10px] mb-1 tracking-widest uppercase">🗣️ Follow-up:</p>
+                    <p id="dict-followup" class="text-white font-sub text-base italic">Follow up question?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRAISE TOAST -->
+    <div id="praise-popup" class="fixed top-[15%] left-1/2 hidden z-[10000] pointer-events-none transform -translate-x-1/2">
+        <div class="holocron-panel px-8 py-4 flex items-center gap-4 bg-black/80 border-2 border-[var(--accent)]">
+            <span id="praise-icon" class="text-3xl drop-shadow-[0_0_10px_var(--accent)]">✨</span>
+            <span id="praise-text" class="text-[var(--accent)] font-black text-xl md:text-2xl uppercase tracking-widest font-head"></span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="h-16 shrink-0 bg-black/60 backdrop-blur-xl border-b border-[var(--border-color)] z-40 flex items-center justify-between px-4 md:px-8 shadow-[0_0_15px_rgba(0,0,0,0.5)] relative transition-colors duration-500">
+        <div class="flex items-center gap-3 md:gap-4">
+            <span class="text-2xl drop-shadow-[0_0_10px_var(--accent)]" id="header-icon">🪐</span>
+            <h1 class="font-head font-bold tracking-widest text-lg text-[var(--text-main)] uppercase hidden md:block" id="header-title">Jedi Archives</h1>
+            <span class="bg-[var(--accent-glow)] text-[var(--accent)] border border-[var(--accent)] font-sub font-bold text-[10px] md:text-xs px-2 py-1 tracking-widest uppercase">CEFR: B1</span>
+        </div>
+        <div class="flex items-center gap-3 md:gap-5">
+            <div class="flex items-center gap-2 border border-[var(--border-color)] px-3 py-1 shadow-inner hidden md:flex bg-black/40">
+                <span class="text-[10px] text-[var(--text-muted)] font-bold mr-1 uppercase tracking-widest font-sub">Commendations:</span>
+                <button onclick="triggerPraise('THE FORCE IS STRONG!', '🌌')" class="text-lg hover:scale-125 transition-transform" title="The Force">🌌</button>
+                <button onclick="triggerPraise('JEDI WISDOM!', '🧠')" class="text-lg hover:scale-125 transition-transform" title="Wisdom">🧠</button>
+                <button onclick="triggerPraise('WELL PLAYED, MASTER!', '⚔️')" class="text-lg hover:scale-125 transition-transform" title="Master">⚔️</button>
+            </div>
+            <button onclick="toggleFullscreen()" class="holo-btn px-3 py-1.5 text-[10px] md:text-xs uppercase tracking-widest border border-[var(--border-color)] hidden sm:block">[ Fullscreen ]</button>
+        </div>
+    </header>
+
+    <!-- MAIN AREA -->
+    <main class="flex-1 overflow-y-auto w-full relative z-10 scroll-smooth">
+        <div class="w-full h-full relative" id="slides-container">
+            
+            <!-- ============================================== -->
+            <!-- ACT I: THE HOLOCRON AWAKENS                    -->
+            <!-- ============================================== -->
+
+            <!-- PÁGINA 1: COVER -->
+            <section class="slide active p-4 md:p-8">
+                <div class="page-content">
+                    <!-- Capa centralizada estilo poster -->
+                    <div class="w-full max-w-[200px] md:max-w-[280px] p-2 mb-8 shadow-[0_0_40px_var(--accent-glow)] border border-[var(--accent)] mx-auto bg-black rounded relative group">
+                        <img src="https://m.media-amazon.com/images/I/81CIXJxQ3TL.jpg" class="w-full h-auto object-cover rounded opacity-90 group-hover:opacity-100 transition-opacity" alt="Star Wars Cover">
+                    </div>
+                    
+                    <span class="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase text-[var(--accent)] mb-4 border border-[var(--accent)] px-4 py-1.5 font-head bg-black/50 backdrop-blur-sm shadow-[0_0_15px_var(--accent-glow)]">WOLFLIX Masterclass</span>
+                    <h1 class="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-4 text-white font-head drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] leading-none">THE LORE</h1>
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-400 mb-10 uppercase tracking-widest font-sub">Jedi Initiation Protocol</h2>
+                    <button onclick="nextSlide()" class="holo-btn px-10 py-4 text-xl bg-black/50 backdrop-blur-md">Access Archives</button>
+                </div>
+            </section>
+
+            <!-- PÁGINA 2: METHODOLOGY BRIEFING -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Protocol 01</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-10 text-[var(--text-main)]">Welcome, Padawan</h1>
+                    
+                    <div class="holocron-panel p-10 max-w-4xl w-full text-lg leading-relaxed text-left mx-auto">
+                        <p class="mb-6 font-bold text-2xl border-b border-[var(--border-color)] pb-4 text-white font-sub">This is a B1 (Intermediate) Masterclass.</p>
+                        <p class="mb-8 opacity-90 text-[var(--text-muted)] font-sub text-xl">Today we explore the myths, the philosophy, and the conflict between the Light and Dark sides of the Force. Prepare your mind.</p>
+                        
+                        <div class="bg-black/50 p-6 border border-[var(--border-color)]">
+                            <h3 class="font-bold font-head uppercase text-sm mb-4 text-[var(--accent)] tracking-widest">Linguistic Targets:</h3>
+                            <ul class="list-none pl-2 space-y-4 font-sub font-medium text-xl text-white">
+                                <li class="flex items-center gap-3"><span class="text-2xl drop-shadow-[0_0_5px_var(--accent)]">🔗</span> <strong>Relative Clauses (Who, Which, Where):</strong> Essential tools to explain legends and lore.</li>
+                                <li class="flex items-center gap-3"><span class="text-2xl">⏳</span> <strong>Past Simple vs. Continuous:</strong> Narrating history and past wars.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 3: WARM UP -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Warm-Up Phase</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-10 text-[var(--text-main)]">The Energy Field</h1>
+                    
+                    <div class="holocron-panel p-12 max-w-4xl w-full text-center mx-auto transition-colors">
+                        <span class="text-7xl mb-8 block drop-shadow-[0_0_20px_var(--accent)]">🌌</span>
+                        <p class="text-2xl md:text-3xl font-bold mb-8 text-white font-sub leading-relaxed">
+                            "Do you believe in destiny, or an invisible energy that connects all living things? Or is life just a series of random events?"
+                        </p>
+                        <div class="bg-black/40 border border-[var(--border-color)] border-l-4 border-l-[var(--accent)] p-6 mx-auto max-w-xl text-left">
+                            <p class="font-bold text-[var(--accent)] font-head text-[10px] mb-2 tracking-widest uppercase">🗣️ Discussion Prompt:</p>
+                            <p class="italic text-lg font-sub text-gray-300 font-medium">"I think everything happens for a reason because..." / "I don't believe in an invisible energy, I think..."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 4: THE LORE -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Historical Archives</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-8 text-[var(--text-main)]">The Jedi Order</h1>
+                    <p class="text-xl text-[var(--text-muted)] font-sub mb-10 max-w-3xl mx-auto">For over a thousand generations, the Jedi Knights were the guardians of peace and justice in the Old Republic.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl mx-auto text-left">
+                        <div class="holocron-panel p-8 text-center">
+                            <h3 class="font-head text-xl uppercase tracking-widest mb-4 text-[var(--accent)]">Their Role</h3>
+                            <p class="text-lg text-white font-sub font-medium leading-relaxed">They were monks, diplomats, and warriors. They used their power to protect others, never for personal gain.</p>
+                        </div>
+                        <div class="holocron-panel p-8 text-center">
+                            <h3 class="font-head text-xl uppercase tracking-widest mb-4 text-[var(--accent)]">Their Philosophy</h3>
+                            <p class="text-lg text-white font-sub font-medium leading-relaxed">They controlled their emotions. Fear, anger, and hate were forbidden, as these feelings lead to the Dark Side.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- ACT II: THE ARCHIVES (Pages 5-9)               -->
+            <!-- ============================================== -->
+
+            <!-- PÁGINA 5: GRAMMAR I (Relative Clauses) -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Grammar Focus I</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-8 text-[var(--text-main)]">Explaining Myths</h1>
+                    
+                    <div class="holocron-panel p-10 max-w-4xl w-full text-left mx-auto border-t-2 border-[var(--accent)]">
+                        <p class="text-xl font-bold text-white mb-6 font-sub">To explain fictional universes, we use Relative Clauses to connect ideas.</p>
+                        
+                        <div class="space-y-6 font-sub text-xl text-gray-300">
+                            <div class="bg-black/40 p-4 border border-[var(--border-color)]">
+                                <span class="font-head font-bold text-[var(--accent)] mr-2 tracking-widest">WHO</span> (For People)
+                                <p class="text-white mt-2">"A Jedi is a person <span class="text-[var(--accent)] underline">who</span> can control the Force."</p>
+                            </div>
+                            <div class="bg-black/40 p-4 border border-[var(--border-color)]">
+                                <span class="font-head font-bold text-[var(--accent)] mr-2 tracking-widest">WHICH / THAT</span> (For Things)
+                                <p class="text-white mt-2">"The Force is an energy field <span class="text-[var(--accent)] underline">which</span> binds the galaxy together."</p>
+                            </div>
+                            <div class="bg-black/40 p-4 border border-[var(--border-color)]">
+                                <span class="font-head font-bold text-[var(--accent)] mr-2 tracking-widest">WHERE</span> (For Places)
+                                <p class="text-white mt-2">"Coruscant is the planet <span class="text-[var(--accent)] underline">where</span> the Jedi Temple is located."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 6: ACTIVE LEXICON (MATCHING GAME) -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Active Vocabulary</h2>
+                    <h1 class="text-4xl md:text-5xl font-black font-head uppercase tracking-tighter mb-4 text-[var(--text-main)]">Jedi Lexicon Matrix</h1>
+                    <p class="text-lg text-[var(--text-muted)] font-sub mb-8">Match the lore term with its correct relative clause definition.</p>
+
+                    <div class="flex flex-col md:flex-row gap-6 w-full max-w-5xl mx-auto items-stretch">
+                        <!-- Words -->
+                        <div class="flex-1 space-y-4" id="lex-words">
+                            <button class="match-btn word-btn" data-match="1" onclick="handleMatchSelect(this, 'word')">Lightsaber</button>
+                            <button class="match-btn word-btn" data-match="2" onclick="handleMatchSelect(this, 'word')">The Force</button>
+                            <button class="match-btn word-btn" data-match="3" onclick="handleMatchSelect(this, 'word')">Master</button>
+                            <button class="match-btn word-btn" data-match="4" onclick="handleMatchSelect(this, 'word')">Apprentice (Padawan)</button>
+                        </div>
+                        <!-- Definitions (Mixed) -->
+                        <div class="flex-1 space-y-4" id="lex-defs">
+                            <button class="match-btn def-btn text-base" data-match="3" onclick="handleMatchSelect(this, 'def')">A wise teacher <span class="text-[var(--accent)]">who</span> guides the younger generation.</button>
+                            <button class="match-btn def-btn text-base" data-match="1" onclick="handleMatchSelect(this, 'def')">An elegant weapon <span class="text-[var(--accent)]">which</span> has a blade made of pure energy.</button>
+                            <button class="match-btn def-btn text-base" data-match="4" onclick="handleMatchSelect(this, 'def')">A young student <span class="text-[var(--accent)]">who</span> is learning the ways of the Jedi.</button>
+                            <button class="match-btn def-btn text-base" data-match="2" onclick="handleMatchSelect(this, 'def')">A mystical energy field <span class="text-[var(--accent)]">that</span> surrounds all living things.</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lex-success" class="hidden mt-8 text-green-400 font-bold font-head uppercase tracking-widest text-xl animate-pulse">
+                        > Archives successfully decrypted.
+                    </div>
+
+                    <!-- NEW: Vocab Follow-up -->
+                    <div class="mt-10 bg-black/40 border border-[var(--border-color)] border-l-4 border-l-[var(--accent)] p-6 mx-auto w-full max-w-4xl text-left shadow-lg">
+                        <p class="font-bold text-[var(--accent)] font-head text-[10px] mb-2 tracking-widest uppercase">🗣️ Lexicon Follow-up:</p>
+                        <p class="text-lg font-sub text-white font-medium">In your life, who has been your greatest "Master" (mentor)? What is the most important lesson they taught you when you were an "Apprentice"?</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 7: THE MENTOR ARCHETYPE -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Storytelling Analysis</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-8 text-[var(--text-main)]">The Mentor</h1>
+                    
+                    <div class="holocron-panel p-12 max-w-4xl w-full text-center mx-auto">
+                        <span class="text-7xl mb-8 block drop-shadow-md">🧙‍♂️</span>
+                        <p class="text-2xl font-bold mb-8 text-white font-sub leading-relaxed">
+                            "In every great story, the young hero meets an old, wise mentor who gives them a magic weapon and teaches them the rules of the world."
+                        </p>
+                        
+                        <div class="bg-[var(--bg-top)] p-6 rounded-lg text-left border border-[var(--border-color)] max-w-2xl mx-auto">
+                            <p class="font-bold text-[var(--accent)] font-head text-sm mb-1 tracking-widest uppercase">🗣️ Follow-up (Pop Culture):</p>
+                            <p class="font-medium text-gray-300 font-sub text-lg">Besides Obi-Wan Kenobi, can you name other famous 'Mentors' in movies or books (like Harry Potter or Lord of the Rings)? What role do they play?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 8: GRAMMAR II (Past Continuous vs Past Simple) -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Grammar Focus II</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-8 text-[var(--text-main)]">Narrating History</h1>
+                    
+                    <div class="holocron-panel p-10 max-w-4xl w-full text-left mx-auto border-t-2 border-[var(--accent)]">
+                        <p class="text-xl font-bold text-white mb-6 font-sub">When telling a story about a war or past events, we often mix two past tenses.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sub text-lg text-gray-300">
+                            <div class="bg-black/40 p-6 border border-[var(--border-color)]">
+                                <h3 class="font-head font-bold text-white mb-2 tracking-widest border-b border-[var(--border-color)] pb-2">PAST CONTINUOUS</h3>
+                                <p class="text-sm uppercase tracking-widest text-[var(--accent)] mb-2 font-head">The Background Action</p>
+                                <p>"<span class="text-[var(--accent)] underline">While</span> the Jedi <span class="font-bold text-white">were fighting</span> the Clone Wars..."</p>
+                            </div>
+                            <div class="bg-black/40 p-6 border border-[var(--border-color)]">
+                                <h3 class="font-head font-bold text-white mb-2 tracking-widest border-b border-[var(--border-color)] pb-2">PAST SIMPLE</h3>
+                                <p class="text-sm uppercase tracking-widest text-[var(--accent)] mb-2 font-head">The Interrupting Event</p>
+                                <p>"...the Empire suddenly <span class="font-bold text-white">destroyed</span> them."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 9: THE HISTORY MINIGAME -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Interactive Challenge</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-8 text-[var(--text-main)]">Restore the Timeline</h1>
+                    <p class="text-lg text-[var(--text-muted)] font-sub mb-8">Complete the historical records. Click to reveal the correct grammar forms.</p>
+
+                    <div class="space-y-6 max-w-4xl mx-auto w-full font-sub text-xl font-bold text-white">
+                        <div class="holocron-panel p-6 interactive-card flex flex-col md:flex-row items-center justify-between text-left" onclick="this.classList.toggle('open')">
+                            <div class="w-full">
+                                <p class="mb-2">1. While Obi-Wan <span class="border-b-2 border-gray-600 px-6 mx-1 text-transparent">___</span> (hide) on Tatooine, he <span class="border-b-2 border-gray-600 px-6 mx-1 text-transparent">___</span> (watch) over young Luke.</p>
+                            </div>
+                            <div class="reveal-content mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-[var(--border-color)] md:pl-6 text-[var(--accent)] font-head font-black text-lg w-full md:w-auto text-center tracking-widest">
+                                > WAS HIDING / WATCHED
+                            </div>
+                        </div>
+                        <div class="holocron-panel p-6 interactive-card flex flex-col md:flex-row items-center justify-between text-left" onclick="this.classList.toggle('open')">
+                            <div class="w-full">
+                                <p class="mb-2">2. The galaxy <span class="border-b-2 border-gray-600 px-6 mx-1 text-transparent">___</span> (live) in peace when the Empire <span class="border-b-2 border-gray-600 px-6 mx-1 text-transparent">___</span> (take) control.</p>
+                            </div>
+                            <div class="reveal-content mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-[var(--border-color)] md:pl-6 text-[var(--accent)] font-head font-black text-lg w-full md:w-auto text-center tracking-widest">
+                                > WAS LIVING / TOOK
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- ACT III: THE DISTURBANCE (Pages 10-14)         -->
+            <!-- ============================================== -->
+
+            <!-- PÁGINA 10: THE DISTURBANCE BUTTON (MECHANIC) -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <div class="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center h-full">
+                        <h2 class="font-head font-bold tracking-widest mb-4 uppercase text-sm text-[var(--accent)]">Memory Core Access</h2>
+                        <h1 class="text-5xl md:text-7xl font-head font-black uppercase tracking-tighter mb-10 text-[var(--text-main)] drop-shadow-[0_0_20px_var(--accent)]">Unlock Restricted Files</h1>
+                        
+                        <p class="text-2xl font-sub mb-16 opacity-90 max-w-2xl text-[var(--text-muted)]">
+                            "Warning: Accessing files related to the fall of the Jedi Order and the rise of the Empire."
+                        </p>
+                        
+                        <button onclick="triggerSithEvent()" class="holo-btn px-12 py-6 text-2xl w-full max-w-md bg-black/50" id="sith-btn">
+                            PROCEED
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- THEME SHIFTS TO DARK SIDE MODE HERE            -->
+            <!-- ============================================== -->
+
+            <!-- PÁGINA 11: THE DARK SIDE -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <div class="max-w-5xl mx-auto flex flex-col items-center w-full relative">
+                        <span class="text-7xl mb-6 block drop-shadow-[0_0_20px_rgba(255,0,0,0.8)]">⚔️</span>
+                        <h2 class="font-head font-bold tracking-widest mb-3 uppercase text-xs text-[var(--accent)] animate-pulse">Classified Archive: Sith</h2>
+                        <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-8 text-white drop-shadow-[0_0_10px_rgba(255,0,0,0.5)]">The Dark Side</h1>
+                        
+                        <div class="holocron-panel p-10 max-w-4xl text-lg leading-relaxed text-left w-full mb-8">
+                            <p class="mb-6 font-bold text-white border-b border-[var(--border-color)] pb-4 text-xl font-sub">
+                                A young Jedi named Darth Vader, who was a pupil of mine until he turned to evil, helped the Empire hunt down and destroy the Jedi Knights.
+                            </p>
+                            <p class="mb-3 font-sub text-gray-300 font-medium">> The Dark side feeds on anger, fear, and aggression.</p>
+                            <p class="mb-3 font-sub text-gray-300 font-medium">> It offers a quick path to incredible power.</p>
+                            <p class="font-bold text-[var(--secondary)] font-sub uppercase tracking-widest mt-6">> Vader betrayed and murdered Luke's father.</p>
+                        </div>
+
+                        <!-- NEW: Corruption Discussion -->
+                        <div class="bg-black/80 border border-red-900 border-l-4 border-l-red-600 p-6 mx-auto w-full max-w-4xl text-left shadow-lg">
+                            <p class="font-bold text-red-500 font-head text-[10px] mb-2 tracking-widest uppercase">🗣️ Discussion: The Anatomy of Corruption</p>
+                            <p class="text-lg font-sub text-white font-medium">Anakin Skywalker wasn't born evil; he was "seduced". Do you think corruption (in politics, business, or life) happens overnight, or is it a slow process of making small bad choices?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 12: DARK SIDE LEXICON -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Dark Vocabulary</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-8 text-[var(--text-main)]">The Sith Language</h1>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl mx-auto">
+                        <div class="holocron-panel p-8 text-center interactive-card border-l-4 border-l-[var(--accent)]" onclick="this.classList.toggle('open')">
+                            <h3 class="font-head font-black text-2xl uppercase tracking-widest mb-2 text-[var(--accent)]">Betrayal</h3>
+                            <div class="reveal-content text-left border-t border-[var(--border-color)] mt-4 pt-4">
+                                <p class="text-base mb-2 font-bold font-sub text-gray-200">The act of breaking trust, usually by helping an enemy.</p>
+                                <p class="text-sm italic text-[var(--text-muted)] font-sub">"Vader's betrayal destroyed the Jedi Order."</p>
+                                <!-- Follow up -->
+                                <div class="follow-up-box !border-l-red-500">
+                                    <p class="font-bold text-red-500 text-[10px] uppercase tracking-widest mb-1 font-head">🗣️ Follow-up:</p>
+                                    <p class="font-medium text-sm text-white font-sub">Have you ever felt betrayed by a brand, a company, or a friend? How did you react?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="holocron-panel p-8 text-center interactive-card border-l-4 border-l-[var(--secondary)]" onclick="this.classList.toggle('open')">
+                            <h3 class="font-head font-black text-2xl uppercase tracking-widest mb-2 text-[var(--secondary)]">Seduce</h3>
+                            <div class="reveal-content text-left border-t border-[var(--border-color)] mt-4 pt-4">
+                                <p class="text-base mb-2 font-bold font-sub text-gray-200">To persuade someone to do something bad, usually by offering power or pleasure.</p>
+                                <p class="text-sm italic text-[var(--text-muted)] font-sub">"He was seduced by the Dark Side of the Force."</p>
+                                <!-- Follow up -->
+                                <div class="follow-up-box !border-l-orange-500">
+                                    <p class="font-bold text-orange-500 text-[10px] uppercase tracking-widest mb-1 font-head">🗣️ Follow-up:</p>
+                                    <p class="font-medium text-sm text-white font-sub">What usually seduces people into doing the wrong thing? Money, power, or fame?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 13: PRE-TEACHING THE SCENE -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-bold font-head tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Mission Briefing</h2>
+                    <h1 class="text-4xl md:text-6xl font-black font-head uppercase tracking-tighter mb-8 text-[var(--text-main)]">The Transmission</h1>
+                    
+                    <div class="holocron-panel p-10 max-w-4xl w-full text-center mx-auto border-t-2 border-[var(--accent)]">
+                        <p class="text-2xl font-bold text-white mb-6 font-sub">You are about to watch the first conversation between old Obi-Wan and young Luke Skywalker.</p>
+                        
+                        <div class="bg-black/40 p-6 rounded text-left border border-[var(--border-color)]">
+                            <p class="font-bold text-[var(--accent)] font-head text-sm mb-4 tracking-widest uppercase">Target Objectives:</p>
+                            <ul class="list-disc pl-6 space-y-3 font-sub text-xl text-gray-300">
+                                <li>Listen to how Obi-Wan describes the <strong>Force</strong>.</li>
+                                <li>Listen to what he says about the <strong>Lightsaber</strong>.</li>
+                                <li>Listen to his story about exactly what happened to <strong>Luke's father</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 14: THE SCREENING ROOM -->
+            <section class="slide p-4 md:p-8 h-full">
+                <div class="page-content h-full w-full max-w-6xl mx-auto">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Video Evidence</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-8 text-white text-center">The Father's Lightsaber</h1>
+                    
+                    <div class="w-full aspect-video rounded overflow-hidden border-2 border-[var(--border-color)] bg-black shadow-[0_0_40px_rgba(255,0,0,0.5)] relative shrink-0">
+                        <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/Dba-FPUz5SU?rel=0" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- ACT IV: SCRIPT & AFTERMATH                     -->
+            <!-- ============================================== -->
+
+            <!-- PÁGINA 15: SCRIPT ANALYSIS (MECHANIC) -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Data Decryption</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-6 text-white text-center">Script Analysis</h1>
+                    <p class="text-sm text-gray-400 mb-8 font-sub uppercase tracking-widest">Click highlighted words to access archive definitions and prompts.</p>
+
+                    <div class="holocron-panel p-8 md:p-12 max-w-5xl mx-auto w-full text-left font-medium text-xl leading-loose text-gray-300 font-sub">
+                        <p class="mb-4"><strong>Luke:</strong> How did my father die?</p>
+                        <p class="mb-4"><strong>Obi-Wan:</strong> A young Jedi named Darth Vader, who was a <span class="clickable-word" onclick="showDef('Pupil', 'A student, especially a young one learning from a master.', '/ˈpjuːpəl/', 'Were you a good pupil in high school? What kind of student were you?')">pupil</span> of mine until he turned to evil, helped the Empire hunt down and destroy the Jedi Knights. He <span class="clickable-word" onclick="showDef('Betrayed', 'Broke trust; handed over to the enemy.', '/bɪˈtreɪd/', 'In movies, the betrayal always comes from a close friend. Why is that a powerful storytelling tool?')">betrayed</span> and murdered your father. Now the Jedi are all but extinct.</p>
+                        <p class="mb-4">Vader was <span class="clickable-word" onclick="showDef('Seduced', 'Persuaded to do something bad, drawn to the Dark Side.', '/sɪˈdjuːst/', 'If someone offered you 10 million dollars to lie in court, would you be seduced by the offer?')">seduced</span> by the Dark Side of the Force.</p>
+                        <p class="mb-4"><strong>Luke:</strong> The Force?</p>
+                        <p><strong>Obi-Wan:</strong> Well, the Force is what gives a Jedi his power. It's an energy field created by all living things. It surrounds us and <span class="clickable-word" onclick="showDef('Penetrates', 'Goes into or through something.', '/ˈpɛnɪtreɪts/', 'Can you think of a real-life energy field that penetrates physical objects? (e.g., WiFi, Radiation)')">penetrates</span> us; it <span class="clickable-word" onclick="showDef('Binds', 'Ties or connects things together strongly.', '/baɪndz/', 'What is something that strongly binds a family or a group of friends together?')">binds</span> the galaxy together.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 16: COMPREHENSION CHECK -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Observation</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-10 text-white text-center">Comprehension</h1>
+                    
+                    <div class="space-y-6 max-w-4xl mx-auto w-full font-sub">
+                        <div class="holocron-panel p-8 interactive-card text-left" onclick="this.classList.toggle('open')">
+                            <p class="font-bold text-2xl text-white">Q: How does Obi-Wan describe the Lightsaber?</p>
+                            <div class="reveal-content text-[var(--accent)] font-bold text-xl mt-4 border-t border-[var(--border-color)] pt-4 tracking-wide">
+                                > An elegant weapon for a more civilized age. Not clumsy or random like a blaster.
+                            </div>
+                        </div>
+                        <div class="holocron-panel p-8 interactive-card text-left" onclick="this.classList.toggle('open')">
+                            <p class="font-bold text-2xl text-white">Q: What did Obi-Wan say happened to Luke's father?</p>
+                            <div class="reveal-content text-[var(--secondary)] font-bold text-xl mt-4 border-t border-[var(--border-color)] pt-4 tracking-wide">
+                                > He said a young Jedi named Darth Vader betrayed and murdered him.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 17: DEEP DISCUSSION (THE LIE) -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Philosophy</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-10 text-white text-center">A Certain Point of View</h1>
+                    
+                    <div class="holocron-panel p-12 max-w-4xl mx-auto w-full text-center">
+                        <p class="text-xl font-medium leading-relaxed mb-10 text-gray-300 font-sub text-left">
+                            <span class="text-red-500 font-bold">SPOILER ALERT:</span> We later discover that Darth Vader IS actually Luke's father. Obi-Wan lied. Later, Obi-Wan defends himself saying: <br><br>
+                            <em class="text-white text-2xl">"When Anakin turned to the dark side, the good man who was your father was destroyed. So, what I told you was true... from a certain point of view."</em>
+                        </p>
+                        
+                        <div class="bg-black/50 p-6 rounded-lg text-left border border-[var(--border-color)]">
+                            <p class="font-bold text-[var(--accent)] font-head text-sm mb-2 tracking-widest uppercase">🗣️ Follow-up Debate:</p>
+                            <p class="font-sub text-xl text-gray-200">Was Obi-Wan right to lie to young Luke to protect him? Or is a lie always a lie, regardless of the "point of view"?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 18: GRAMMAR PRACTICE -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Interactive Challenge</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-8 text-white text-center">Correcting the Archives</h1>
+                    <p class="text-center text-lg mb-10 text-gray-400 font-bold font-sub max-w-2xl mx-auto">Now that we know the truth, complete the sentences using Relative Clauses (who / which). Click to reveal.</p>
+
+                    <div class="space-y-6 max-w-4xl mx-auto w-full text-xl font-bold font-sub mb-8">
+                        <div class="holocron-panel p-6 interactive-card text-left" onclick="this.classList.toggle('open')">
+                            <p class="text-white mb-2">1. Darth Vader is the man <span class="border-b-2 border-gray-600 px-6 mx-2 text-transparent">___</span> is actually Luke's father.</p>
+                            <div class="reveal-content mt-4 pt-4 border-t border-[var(--border-color)] text-[var(--accent)] font-head tracking-widest uppercase">
+                                > WHO
+                            </div>
+                        </div>
+                        <div class="holocron-panel p-6 interactive-card text-left" onclick="this.classList.toggle('open')">
+                            <p class="text-white mb-2">2. The story <span class="border-b-2 border-gray-600 px-6 mx-2 text-transparent">___</span> Obi-Wan told was a lie.</p>
+                            <div class="reveal-content mt-4 pt-4 border-t border-[var(--border-color)] text-[var(--accent)] font-head tracking-widest uppercase">
+                                > WHICH / THAT
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- ACT V: THE HERO'S JOURNEY                      -->
+            <!-- ============================================== -->
+
+            <!-- PÁGINA 19: THE CALL TO ADVENTURE -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Storytelling Analysis</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-10 text-white text-center">The Call to Adventure</h1>
+                    
+                    <div class="holocron-panel p-12 max-w-4xl w-full text-center mx-auto">
+                        <p class="text-2xl font-bold mb-8 text-white font-sub leading-relaxed">
+                            After this conversation, Obi-Wan invites Luke to leave his home and learn the ways of the Force. At first, Luke says <span class="text-red-500">NO</span>.
+                        </p>
+                        
+                        <div class="bg-black/40 border border-[var(--border-color)] border-l-4 border-l-[var(--secondary)] p-6 mx-auto text-left">
+                            <p class="font-bold text-[var(--secondary)] font-head text-[10px] mb-2 tracking-widest uppercase">🗣️ Discussion Prompt:</p>
+                            <p class="font-sub text-xl text-gray-200">Why do heroes in stories always refuse the call to adventure at first? Why is it so hard for us to leave our "comfort zones" in real life?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 20: ROLEPLAY 1 -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Roleplay</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-10 text-white text-center">The Reluctant Hero</h1>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 w-full max-w-5xl mx-auto font-sub">
+                        <!-- Student A -->
+                        <div class="flex-1 holocron-panel p-8 text-center border-l-4 border-l-[var(--accent)]">
+                            <h3 class="text-3xl font-black mb-2 text-white">Student A</h3>
+                            <p class="text-sm tracking-widest mb-6 font-bold uppercase text-[var(--accent)] font-head">Luke Skywalker</p>
+                            <p class="text-xl italic font-medium text-gray-300 text-left leading-relaxed">"I can't go to Alderaan! I have to help my uncle with the harvest. It's too far, it's dangerous, and I am not a Jedi!"</p>
+                        </div>
+                        <!-- Student B -->
+                        <div class="flex-1 holocron-panel p-8 text-center border-l-4 border-l-[var(--secondary)]">
+                            <h3 class="text-3xl font-black mb-2 text-white">Student B</h3>
+                            <p class="text-sm tracking-widest mb-6 font-bold uppercase text-[var(--secondary)] font-head">Obi-Wan Kenobi</p>
+                            <p class="text-xl italic font-medium text-gray-300 text-left leading-relaxed">"You must learn the ways of the Force. Your father would want you to go. You cannot escape your destiny."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 21: ROLEPLAY 2 (DARK SIDE) -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Roleplay</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-10 text-white text-center">The Temptation</h1>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 w-full max-w-5xl mx-auto font-sub">
+                        <!-- Student A -->
+                        <div class="flex-1 holocron-panel p-8 text-center border-l-4 border-l-[var(--accent)]">
+                            <h3 class="text-3xl font-black mb-2 text-white">Student A</h3>
+                            <p class="text-sm tracking-widest mb-6 font-bold uppercase text-[var(--accent)] font-head">The Sith Lord</p>
+                            <p class="text-xl italic font-medium text-gray-300 text-left leading-relaxed">"The Jedi are weak. They limit you. Join the Dark Side, and I will give you the power to save your friends and rule the galaxy."</p>
+                        </div>
+                        <!-- Student B -->
+                        <div class="flex-1 holocron-panel p-8 text-center border-l-4 border-l-blue-500 bg-blue-900/20">
+                            <h3 class="text-3xl font-black mb-2 text-white">Student B</h3>
+                            <p class="text-sm tracking-widest mb-6 font-bold uppercase text-blue-400 font-head">The Jedi Knight</p>
+                            <p class="text-xl italic font-medium text-gray-300 text-left leading-relaxed">"I will never join you! You are a monster who destroys everything. I am a Jedi, like my father before me."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 22: THE FORCE ALIGNMENT -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)] text-center">Debate Mechanic</h2>
+                    <h1 class="text-4xl md:text-6xl font-head font-black uppercase tracking-tighter mb-10 text-white text-center">Force Alignment</h1>
+                    
+                    <div class="holocron-panel p-12 max-w-4xl mx-auto w-full text-center">
+                        <p class="text-2xl font-bold mb-10 text-white font-sub">"When someone makes you very angry, do you forgive them immediately, or do you hold on to the anger and want revenge?"</p>
+                        
+                        <div class="flex justify-between text-sm font-bold uppercase tracking-widest text-gray-400 mb-4 font-head">
+                            <span class="text-blue-400">Light Side (Forgive)</span>
+                            <span class="text-[var(--accent)]">Dark Side (Revenge)</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer mb-10 accent-[var(--accent)]">
+                        
+                        <p class="text-xl font-medium text-gray-300 font-sub">Where does your alignment lie today? Discuss.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 23: HOMEWORK -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content items-center text-center">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Post-Class Assignment</h2>
+                    <h1 class="text-5xl md:text-7xl font-head font-black uppercase tracking-tighter mb-10 text-white">The Final Trial</h1>
+                    
+                    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 font-sub">
+                        <div class="holocron-panel p-8 text-left border-t-4 border-t-blue-500 bg-blue-900/10">
+                            <h3 class="text-2xl font-black mb-4 uppercase tracking-widest font-head text-blue-400">Option A: The Jedi</h3>
+                            <p class="text-lg font-medium mb-4 text-gray-300">Write a 150-word letter from Obi-Wan to Luke explaining what the Force is. Use 3 Relative Clauses (who/which/where).</p>
+                        </div>
+                        <div class="holocron-panel p-8 text-left border-t-4 border-t-[var(--accent)]">
+                            <h3 class="text-2xl font-black mb-4 uppercase tracking-widest font-head text-[var(--accent)]">Option B: The Sith</h3>
+                            <p class="text-lg font-medium mb-4 text-gray-300">Write a 150-word speech from Darth Vader explaining why the Dark Side is better. Use Past Continuous to describe the fall of the Republic.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PÁGINA 24: RATING & REBOOT -->
+            <section class="slide p-4 md:p-8">
+                <div class="page-content items-center text-center">
+                    <h2 class="font-head font-bold tracking-widest mb-2 uppercase text-xs text-[var(--accent)]">Session Complete</h2>
+                    <h1 class="text-5xl md:text-7xl font-head font-black uppercase tracking-tighter mb-10 text-white">Archives Closed</h1>
+                    
+                    <div class="holocron-panel p-8 text-center flex flex-col justify-center bg-black/60 max-w-2xl mx-auto w-full mb-12">
+                        <p class="mb-6 text-lg font-bold text-gray-400 uppercase tracking-widest font-head">Rate the power of this lesson:</p>
+                        <div class="flex justify-center gap-3 md:gap-6 mb-8">
+                            <button onclick="rate(1)" class="saber-rating text-5xl md:text-6xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-md">⚔️</button>
+                            <button onclick="rate(2)" class="saber-rating text-5xl md:text-6xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-md">⚔️</button>
+                            <button onclick="rate(3)" class="saber-rating text-5xl md:text-6xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-md">⚔️</button>
+                            <button onclick="rate(4)" class="saber-rating text-5xl md:text-6xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-md">⚔️</button>
+                            <button onclick="rate(5)" class="saber-rating text-5xl md:text-6xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-md">⚔️</button>
+                        </div>
+                        <div id="rat-hub" class="hidden p-3 bg-black/80 rounded font-bold text-sm text-center uppercase tracking-widest text-[var(--accent)] w-max mx-auto font-head border border-[var(--border-color)]">> <span id="star-c" class="text-white mx-2 font-black text-2xl"></span> KYBER CRYSTALS.</div>
+                    </div>
+
+                    <button onclick="window.location.reload();" class="holo-btn px-12 py-5 text-xl bg-black/50">
+                        REBOOT HOLOCRON
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- BOTTOM BAR -->
+    <footer class="fixed bottom-0 left-0 w-full h-16 md:h-20 bg-black/80 backdrop-blur-xl border-t border-[var(--border-color)] z-40 flex items-center justify-between px-4 md:px-8 transition-all duration-500 shadow-[0_-5px_15px_rgba(0,0,0,0.5)]">
+        <div class="hidden md:flex flex-1 items-center gap-2">
+            <span class="font-black text-xl tracking-widest uppercase text-[var(--accent)] font-head">WOLFLIX</span>
+            <span class="text-xs uppercase tracking-widest border-l border-[var(--border-color)] pl-2 opacity-70 font-bold font-sub">Masterclass</span>
+        </div>
+
+        <div class="flex items-center justify-center flex-1 gap-4 md:gap-6">
+            <button onclick="prevSlide()" class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center border border-[var(--border-color)] bg-black/40 hover:bg-[var(--accent)] hover:text-[var(--btn-text)] transition-colors text-[var(--text-main)] shadow-sm" title="Previous Phase">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="w-32 md:w-40 bg-black/60 h-1 overflow-hidden border border-[var(--border-color)]">
+                <div id="lcd-prog" class="h-full bg-[var(--accent)] w-0 transition-all duration-300 shadow-[0_0_10px_var(--accent)]"></div>
+            </div>
+            <button onclick="nextSlide()" class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center border border-[var(--border-color)] bg-black/40 hover:bg-[var(--accent)] hover:text-[var(--btn-text)] transition-colors text-[var(--text-main)] shadow-sm" title="Next Phase">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <div class="flex-1 text-right font-bold tracking-widest uppercase text-sm md:text-lg font-head text-[var(--text-muted)]">
+            Page <span id="page-num" class="text-[var(--text-main)] ml-1 font-black">01</span> <span id="total-pages" class="opacity-50 text-xs font-sub">/ 24</span>
+        </div>
+    </footer>
+
+    <!-- JS LOGIC -->
+    <script>
+        // --- 1. Pagination Logic ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let isSith = false;
+
+        function updateUI() {
+            document.getElementById('page-num').innerText = (currentSlide + 1).toString().padStart(2, '0');
+            document.getElementById('total-pages').innerText = `/ ${totalSlides}`;
+            
+            const prog = document.getElementById('lcd-prog');
+            if(totalSlides > 1) prog.style.width = `${(currentSlide / (totalSlides - 1)) * 100}%`;
+            
+            // Pausa o iframe se sair da página do vídeo
+            const iframes = document.querySelectorAll('iframe');
+            iframes.forEach(iframe => {
+                const src = iframe.src;
+                iframe.src = src; 
+            });
+
+            const mainArea = document.querySelector('main');
+            if(mainArea) mainArea.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToSlide(i) {
+            if (i < 0 || i >= totalSlides) return;
+            slides.forEach(s => s.classList.remove('active'));
+            currentSlide = i;
+            slides[currentSlide].classList.add('active');
+            updateUI();
+        }
+
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+
+        window.nextSlide = nextSlide;
+        window.prevSlide = prevSlide;
+        window.goToSlide = goToSlide;
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight') nextSlide();
+            if(e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // --- 2. Fullscreen ---
+        function toggleFullscreen() {
+            const doc = window.document;
+            const docEl = doc.documentElement;
+            const req = docEl.requestFullscreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+            try {
+                if (!doc.fullscreenElement) {
+                    const promise = req ? req.call(docEl) : null;
+                    if (promise && promise.catch) promise.catch(err => console.warn(err));
+                } else {
+                    const promise = exit ? exit.call(doc) : null;
+                    if (promise && promise.catch) promise.catch(err => console.warn(err));
+                }
+            } catch (err) { console.warn(err); }
+        }
+
+        // --- 3. Praise System ---
+        function triggerPraise(main, icon) {
+            const popup = document.getElementById('praise-popup');
+            const textContainer = document.getElementById('praise-text');
+            
+            textContainer.innerHTML = `${main} <span class="ml-3 drop-shadow-[0_0_10px_var(--accent)]">${icon}</span>`;
+            popup.classList.remove('hidden');
+            
+            popup.classList.remove('toast-anim');
+            void popup.offsetWidth; // trigger reflow
+            popup.classList.add('toast-anim');
+            
+            setTimeout(() => {
+                popup.classList.remove('toast-anim');
+                popup.classList.add('hidden');
+            }, 2500);
+        }
+
+        // --- 4. Vocabulary Match Logic ---
+        let selectedWord = null;
+        let matchCount = 0;
+
+        function handleMatchSelect(btn, type) {
+            if(btn.classList.contains('matched')) return;
+
+            if(type === 'word') {
+                document.querySelectorAll('.word-btn').forEach(b => {
+                    if(!b.classList.contains('matched')) b.classList.remove('selected');
+                });
+                btn.classList.add('selected');
+                selectedWord = btn;
+            } else if (type === 'def' && selectedWord) {
+                if(btn.dataset.match === selectedWord.dataset.match) {
+                    btn.classList.add('matched');
+                    selectedWord.classList.add('matched');
+                    selectedWord.classList.remove('selected');
+                    selectedWord = null;
+                    matchCount++;
+
+                    if(matchCount === 4) {
+                        document.getElementById('lex-success').classList.remove('hidden');
+                        triggerPraise('KNOWLEDGE ACQUIRED!', '📖');
+                    }
+                } else {
+                    btn.classList.add('error-shake');
+                    setTimeout(() => {
+                        btn.classList.remove('error-shake');
+                    }, 400);
+                }
+            }
+        }
+
+        // --- 5. THE SITH EVENT (Transition to Dark Side) ---
+        function triggerSithEvent() {
+            if (isSith) {
+                nextSlide();
+                return;
+            }
+            
+            const btn = document.getElementById('sith-btn');
+            if (btn) btn.disabled = true;
+            
+            const overlay = document.getElementById('sith-layer');
+            overlay.classList.add('sith-active');
+            
+            // Troca o tema visual enquanto a tela está vermelha e tremendo
+            setTimeout(() => {
+                document.body.classList.add('theme-darkside');
+                document.getElementById('header-title').innerText = "SITH ARCHIVES";
+                document.getElementById('header-icon').innerText = "💀";
+                
+                isSith = true;
+            }, 2000);
+
+            // Avança slide automaticamente
+            setTimeout(() => {
+                nextSlide(); 
+                overlay.classList.remove('sith-active');
+            }, 4000);
+        }
+
+        // --- 6. Clickable Script & Modal ---
+        function showDef(word, def, phonetic, followup) {
+            document.getElementById('dict-word').innerText = word;
+            document.getElementById('dict-def').innerText = def;
+            document.getElementById('dict-phonetic').innerText = phonetic || '';
+            
+            const fuContainer = document.getElementById('dict-followup-container');
+            const fuText = document.getElementById('dict-followup');
+            
+            if (followup) {
+                fuText.innerText = followup;
+                fuContainer.classList.remove('hidden');
+            } else {
+                fuContainer.classList.add('hidden');
+            }
+
+            document.getElementById('dict-modal').style.display = 'flex';
+        }
+
+        function closeDict() {
+            document.getElementById('dict-modal').style.display = 'none';
+        }
+
+        // --- 7. Rating (Sabers) ---
+        function rate(n) {
+            const drops = document.querySelectorAll('.saber-rating');
+            drops.forEach((d, i) => {
+                d.classList.toggle('grayscale', i >= n);
+                d.classList.toggle('opacity-30', i >= n);
+                if(i < n) d.style.filter = "drop-shadow(0 0 15px var(--accent))";
+                else d.style.filter = "none";
+            });
+            document.getElementById('rat-hub').classList.remove('hidden');
+            document.getElementById('star-c').innerText = n;
+        }
+
+        // Initialize
+        updateUI();
+    </script>
+</body>
+</html>
